@@ -1,0 +1,292 @@
+/* ============================================================
+   DEMO VİDEOSUYLA UYUMLU ORTAK STİLLER
+   Renkler ekran görüntüsünden alınmıştır
+   ============================================================ */
+:root {
+  --page-background: #f5f8f5;
+  --card-background: #ffffff;
+  --primary-green: #246a53;
+  --primary-green-dark: #175a46;
+  --heading-color: #253e38;
+  --text-color: #344742;
+  --muted-color: #6b7d76;
+  --soft-surface: #f4f9f6;
+  --border-color: #eaefe5;
+  --danger-color: #b42318;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+  color: var(--text-color);
+  background-color: var(--page-background);
+}
+
+/* ============================================================
+   ÜST BAŞLIK (3 satır, sola hizalı, açık zemin)
+   ============================================================ */
+.topHeader {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 32px 20px 24px;
+}
+
+.topHeader p {
+  margin: 0;
+}
+
+.headerEyebrow {
+  color: var(--primary-green);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.headerTitle {
+  margin-top: 4px !important;
+  color: var(--heading-color);
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.headerSubtitle {
+  margin-top: 4px !important;
+  color: var(--muted-color);
+  font-size: 14px;
+}
+
+/* ============================================================
+   SEKME MENÜSÜ (5 sekme, aktif sekme yeşil alt çizgili)
+   ============================================================ */
+.tabBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tabLink {
+  padding: 10px 2px;
+  color: var(--muted-color);
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.tabLink:hover {
+  color: var(--primary-green);
+}
+
+.tabLink.isActive {
+  color: var(--primary-green);
+  border-bottom-color: var(--primary-green);
+}
+
+/* ============================================================
+   BEYAZ İÇERİK KARTI VE İKİ SÜTUN
+   ============================================================ */
+.contentCard {
+  max-width: 840px;
+  margin: 8px auto 40px;
+  padding: 14px 24px 28px;
+  background-color: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 10px rgba(37, 62, 56, 0.05);
+}
+
+.importExportGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--primary-green);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.column h2 {
+  margin: 0;
+  color: var(--heading-color);
+  font-size: 18px;
+}
+
+.description {
+  margin: 0;
+  color: var(--muted-color);
+  font-size: 13px;
+}
+
+.helperNote {
+  margin: 0;
+  color: var(--muted-color);
+  font-size: 12px;
+}
+
+/* ============================================================
+   DOSYA SEÇİMİ
+   ============================================================ */
+.fileLabel {
+  margin-top: 2px;
+  color: var(--text-color);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.fileInput {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--soft-surface);
+  font: inherit;
+  font-size: 13px;
+  color: var(--text-color);
+}
+
+/* "Choose File" butonunu demo gibi yeşil yapar */
+.fileInput::file-selector-button {
+  margin-right: 10px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--primary-green);
+  color: #ffffff;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.fileInput::file-selector-button:hover {
+  background-color: var(--primary-green-dark);
+}
+
+/* ============================================================
+   BUTONLAR
+   ============================================================ */
+.primaryButton,
+.secondaryButton {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.primaryButton {
+  margin-top: 0;
+  color: #ffffff;
+  background-color: var(--primary-green);
+}
+
+.primaryButton:hover {
+  background-color: var(--primary-green-dark);
+}
+
+.secondaryButton {
+  color: var(--text-color);
+  background-color: #e5ebe8;
+}
+
+.secondaryButton:hover {
+  opacity: 0.9;
+}
+
+button:focus-visible,
+.fileInput:focus-visible,
+.tabLink:focus-visible {
+  outline: 3px solid #93c5b5;
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   ONAY KUTUSU VE DURUM BANNER'I
+   ============================================================ */
+.confirmBox {
+  width: 100%;
+  margin-top: 6px;
+  padding: 14px 16px;
+  background-color: #fff7f6;
+  border: 1px solid #f3c9c4;
+  border-radius: 8px;
+  color: var(--danger-color);
+  font-size: 13px;
+}
+
+.confirmBox[hidden],
+.statusMessage[hidden] {
+  display: none;
+}
+
+.confirmBox p {
+  margin: 0;
+}
+
+.confirmActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.statusMessage {
+  margin-bottom: 24px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  background-color: var(--soft-surface);
+  border: 1px solid var(--border-color);
+  color: var(--primary-green);
+}
+
+.statusMessage.isError {
+  color: var(--danger-color);
+  background-color: #fff7f6;
+  border-color: #f3c9c4;
+}
+
+/* ============================================================
+   KÜÇÜK EKRANLAR
+   ============================================================ */
+@media (max-width: 700px) {
+  .importExportGrid {
+    grid-template-columns: 1fr; /* Sütunlar alt alta */
+    gap: 28px;
+  }
+
+  .tabBar {
+    gap: 16px;
+  }
+
+  .contentCard {
+    padding: 22px 20px;
+  }
+}
