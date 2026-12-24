@@ -1,0 +1,207 @@
+/* ============================================================
+   REPORTS BÖLÜMÜ STİLLERİ
+   ============================================================ */
+.report-value {
+  margin: 6px 0 2px;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.card .eyebrow {
+  color: var(--green);
+  font-size: 10px;
+}
+
+/* ---------- Sütun grafiği ---------- */
+.chart-legend {
+  display: flex;
+  gap: 18px;
+  margin: 12px 0 6px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 7px;
+  border-radius: 3px;
+}
+
+.swatch-income,
+.bar-income {
+  background: var(--green);
+}
+
+.swatch-expense,
+.bar-expense {
+  background: var(--red);
+}
+
+.bar-chart {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  margin: 14px 0;
+}
+
+.month-group {
+  position: relative; /* araç ipucu bu öğeye göre konumlanır */
+  border-radius: 6px;
+}
+
+.month-group:hover,
+.month-group:focus {
+  background: var(--green-soft);
+}
+
+.bars {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end; /* sütunlar alttan büyür */
+  gap: 3px;
+  height: 180px;
+  border-bottom: 1px solid #c9d4cc;
+  background: repeating-linear-gradient(to bottom, #e6ece7 0 1px, transparent 1px 25%);
+}
+
+.bar {
+  width: 30%;
+  max-width: 14px;
+  border-radius: 3px 3px 0 0;
+}
+
+.month-label {
+  padding: 6px 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  z-index: 1;
+  display: none;
+  width: 180px;
+  padding: 10px 12px;
+  transform: translateX(-50%);
+  background: var(--text);
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+
+.month-group:hover .tooltip,
+.month-group:focus .tooltip {
+  display: block;
+}
+
+/* İlk ve son ayların ipuçları kartın dışına taşmasın */
+.month-group:nth-child(-n+4) .tooltip {
+  left: 0;
+  transform: none;
+}
+
+.month-group:nth-child(n+9) .tooltip {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+/* ---------- Pasta grafik ---------- */
+.distribution {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin: 16px 0;
+}
+
+.pie {
+  flex-shrink: 0;
+  width: 136px;
+  height: 136px;
+  border-radius: 50%; /* arka plan js/reports.js içinde atanır */
+}
+
+.pie-legend {
+  flex: 1 1 170px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pie-legend li {
+  display: flex;
+  align-items: center;
+  padding: 3px 0;
+}
+
+.pie-legend strong {
+  margin-left: auto;
+}
+
+/* ---------- Aylık karşılaştırma tablosu ---------- */
+.table-wrap {
+  margin-top: 12px;
+  overflow-x: auto;
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-table th,
+.report-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+
+.report-table th:first-child {
+  text-align: left;
+}
+
+.report-table thead th {
+  background: var(--background);
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.report-table tbody th {
+  font-weight: 500;
+}
+
+.report-table tfoot th,
+.report-table tfoot td {
+  border-bottom: 0;
+  font-weight: 700;
+}
+
+.text-income {
+  color: var(--green);
+}
+
+.text-expense {
+  color: var(--red);
+}
+
+@media (max-width: 640px) {
+  .month-label {
+    font-size: 0.62rem;
+  }
+
+  .bars {
+    gap: 1px;
+  }
+
+  .report-table th,
+  .report-table td {
+    padding: 8px 2px;
+    font-size: 0.76rem;
+  }
+}

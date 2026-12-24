@@ -1,0 +1,166 @@
+/* ============================================================
+   IMPORT & EXPORT BÖLÜMÜ STİLLERİ
+   Üst başlık ve sekmeler base.css içindedir.
+   ============================================================ */
+#dataPage .contentCard {
+  max-width: 840px;
+  margin: 20px auto 10px;
+  padding: 14px 24px 28px;
+  background-color: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 10px rgba(37, 62, 56, 0.05);
+}
+
+#dataPage .importExportGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+#dataPage .column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+#dataPage .eyebrow {
+  color: var(--primary-green);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+#dataPage .column h2 {
+  color: var(--heading-color);
+  font-size: 18px;
+}
+
+#dataPage .description {
+  color: var(--muted-color);
+  font-size: 13px;
+}
+
+#dataPage .helperNote {
+  margin: 15px 0;
+  color: var(--muted-color);
+  font-size: 12px;
+}
+
+/* ---------- Dosya seçimi ---------- */
+#dataPage .fileLabel {
+  margin-top: 2px;
+  color: var(--text-color);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+#dataPage .fileInput {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--soft-surface);
+  font-size: 13px;
+  color: var(--text-color);
+}
+
+/* "Choose File" butonunu demo gibi yeşil yapar */
+#dataPage .fileInput::file-selector-button {
+  margin-right: 10px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--primary-green);
+  color: #ffffff;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#dataPage .fileInput::file-selector-button:hover {
+  background-color: var(--primary-green-dark);
+}
+
+/* ---------- Butonlar ---------- */
+#dataPage .primaryButton,
+#dataPage .secondaryButton {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+#dataPage .primaryButton {
+  color: #ffffff;
+  background-color: var(--primary-green);
+}
+
+#dataPage .primaryButton:hover {
+  background-color: var(--primary-green-dark);
+}
+
+#dataPage .secondaryButton {
+  color: var(--text-color);
+  background-color: #e5ebe8;
+}
+
+#dataPage .secondaryButton:hover {
+  opacity: 0.9;
+}
+
+#dataPage button:focus-visible,
+#dataPage .fileInput:focus-visible {
+  outline: 3px solid #93c5b5;
+  outline-offset: 2px;
+}
+
+/* ---------- Onay kutusu ve durum mesajı ---------- */
+#dataPage .confirmBox {
+  width: 100%;
+  margin-top: 6px;
+  padding: 14px 16px;
+  background-color: #fff7f6;
+  border: 1px solid #f3c9c4;
+  border-radius: 8px;
+  color: var(--danger-color);
+  font-size: 13px;
+}
+
+#dataPage .confirmBox p {
+  margin: 0;
+}
+
+#dataPage .confirmActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* Demo videodaki gibi kartın altında düz yeşil metin */
+#dataPage .statusMessage {
+  max-width: 876px;
+  margin: 8px auto 24px;
+  font-size: 12px;
+  color: var(--primary-green);
+}
+
+#dataPage .statusMessage.isError {
+  color: var(--danger-color);
+}
+
+/* ---------- Küçük ekranlar ---------- */
+@media (max-width: 700px) {
+  #dataPage .importExportGrid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  #dataPage .contentCard {
+    padding: 22px 20px;
+  }
+}

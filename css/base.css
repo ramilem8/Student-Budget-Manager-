@@ -1,0 +1,352 @@
+/* ============================================================
+   ORTAK KABUK STİLLERİ (tüm 5 bölüm)
+   Demo ekran görüntülerindeki renk paleti kullanılmıştır
+   ============================================================ */
+:root {
+  /* Kısa adlar (overview / reports) */
+  --green: #246a53;
+  --green-dark: #175a46;
+  --green-soft: #ebf0ea;
+  --red: #b42318;
+  --red-soft: #fff2f0;
+  --text: #344742;
+  --heading: #253e38;
+  --muted: #6b7d76;
+  --border: #eaefe5;
+  --background: #f5f8f5;
+  --card: #ffffff;
+  --soft: #fafbf8;
+  --radius: 12px;
+
+  /* Uzun adlar (history / import-export / about) */
+  --page-background: #f5f8f5;
+  --card-background: #ffffff;
+  --soft-surface: #fafbf8;
+  --primary-green: #246a53;
+  --primary-green-dark: #175a46;
+  --heading-color: #253e38;
+  --text-color: #344742;
+  --muted-color: #6b7d76;
+  --border-color: #eaefe5;
+  --field-border: #e5ebe7;
+  --danger-color: #b42318;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* hidden özniteliği her zaman kazanır (bölüm gizleme, modal, mesajlar) */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+h1, h2, p {
+  margin: 0;
+}
+
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid #93c5b5;
+  outline-offset: 2px;
+}
+
+/* Üst başlık ve sekmeler 955 px genişlikte (demo ölçüsü) */
+.container {
+  max-width: 955px;
+  margin: 0 auto;
+  padding: 38px 0 40px;
+}
+
+/* ---------- Metin yardımcıları ---------- */
+.muted {
+  color: var(--muted);
+}
+
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.error-text {
+  color: var(--red);
+  font-size: 0.85rem;
+}
+
+/* ---------- Ortak üst başlık (3 satır + ay/yıl kartı) ---------- */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding-bottom: 24px;
+}
+
+.page-header .eyebrow {
+  color: var(--primary-green);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+#pageTitle {
+  margin-top: 4px;
+  color: var(--heading-color);
+  font-size: 26px;
+  font-weight: bold;
+}
+
+#pageSubtitle {
+  margin-top: 4px;
+  color: var(--muted-color);
+  font-size: 13px;
+}
+
+.period-field {
+  flex: 0 0 144px;
+  padding: 10px 12px;
+  background-color: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: 0 1px 6px rgba(37, 62, 56, 0.04);
+}
+
+.period-field label {
+  display: block;
+  color: var(--muted-color);
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.period-field select {
+  width: 100%;
+  margin-top: 2px;
+  padding: 2px 0;
+  border: none;
+  background-color: transparent;
+  color: var(--heading-color);
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ---------- Sekmeler + "+ Add a transaction" ---------- */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.tab {
+  padding: 9px 13px;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  color: var(--muted-color);
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tab:hover {
+  color: var(--primary-green);
+}
+
+.tab.active {
+  background-color: var(--green-soft);
+  color: var(--primary-green);
+}
+
+.btn {
+  min-height: 34px;
+  padding: 9px 15px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--green-dark);
+}
+
+.btn-soft {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.btn-soft:hover {
+  background: #dce9e0;
+}
+
+.btn-link {
+  min-height: 34px;
+  padding: 8px;
+  background: none;
+  border: 0;
+  color: var(--green);
+  text-decoration: underline;
+}
+
+/* ---------- Genel kartlar ve ızgaralar (overview / reports) ---------- */
+.page {
+  display: grid;
+  gap: 20px;
+}
+
+/* Overview ve Reports ilk kartı navigasyon çizgisine yapışmasın */
+#overviewPage,
+#reportsPage {
+  padding-top: 20px;
+}
+
+.card {
+  min-width: 0;
+  padding: 22px 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.card-main {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: 20px;
+}
+
+.half-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.wide-narrow-grid {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.summary-label {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.summary-value {
+  margin: 4px 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Bütçe formu girdisi (overview) ---------- */
+#overviewPage .budget-controls input {
+  flex: 1 1 160px;
+  width: auto;
+  min-height: 42px;
+  padding: 8px 12px;
+  background: var(--card);
+  border: 1px solid #c9d4cc;
+  border-radius: 8px;
+}
+
+/* ---------- Duyarlı düzen ---------- */
+@media (max-width: 1000px) {
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (max-width: 860px) {
+  .wide-narrow-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .tabs {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 24px 16px 32px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  #pageTitle {
+    font-size: 22px;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .period-field {
+    flex: none;
+    width: 100%;
+    max-width: 200px;
+  }
+
+  .summary-grid,
+  .half-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 18px;
+  }
+}

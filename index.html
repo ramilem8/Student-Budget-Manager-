@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Budget Manager</title>
+
+  <!-- Ortak kabuk ve bölüm stilleri (bölüm bölüm ayrı dosyalar) -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/overview.css">
+  <link rel="stylesheet" href="css/reports.css">
+  <link rel="stylesheet" href="css/history.css">
+  <link rel="stylesheet" href="css/import-export.css">
+  <link rel="stylesheet" href="css/about.css">
+
+  <!-- Sıra önemli: veri -> veri işlemleri -> yardımcılar -> bölümler -> uygulama kabuğu -->
+  <script src="database.js" defer></script>
+  <script src="data-operations.js" defer></script>
+  <script src="js/helpers.js" defer></script>
+  <script src="js/overview.js" defer></script>
+  <script src="js/reports.js" defer></script>
+  <script src="js/history.js" defer></script>
+  <script src="js/import-export.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ========== ORTAK ÜST BAŞLIK (3 satır + dönem seçimi) ========== -->
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">A little planning goes a long way</p>
+        <h1 id="pageTitle"></h1>
+        <p id="pageSubtitle" class="muted"></p>
+      </div>
+
+      <div id="monthField" class="period-field">
+        <label for="monthSelect">Your month</label>
+        <select id="monthSelect" aria-label="Selected month"></select>
+      </div>
+
+      <div id="yearField" class="period-field" hidden>
+        <label for="yearSelect">Report year</label>
+        <select id="yearSelect" aria-label="Selected report year"></select>
+      </div>
+    </header>
+
+    <!-- ========== ORTAK SEKME MENÜSÜ + YENİ İŞLEM BUTONU ========== -->
+    <div class="toolbar">
+      <nav class="tabs" aria-label="Pages">
+        <button type="button" class="tab" data-page="overview">Overview</button>
+        <button type="button" class="tab" data-page="history">Transaction history</button>
+        <button type="button" class="tab" data-page="reports">Reports</button>
+        <button type="button" class="tab" data-page="data">Import &amp; Export</button>
+        <button type="button" class="tab" data-page="about">About</button>
+      </nav>
+      <button type="button" id="addTransactionBtn" class="btn btn-primary">+ Add a transaction</button>
+    </div>
+
+    <main>
+
+      <!-- ========== OVERVIEW BÖLÜMÜ (js/overview.js, css/overview.css) ========== -->
+      <section id="overviewPage" class="page">
+        <div class="summary-grid">
+          <article class="card card-main">
+            <h2 class="summary-label">Remaining balance</h2>
+            <p id="monthBalance" class="summary-value"></p>
+            <p class="small">Income minus expenses this month</p>
+          </article>
+          <article class="card">
+            <h2 class="summary-label"><span class="sign sign-income">+</span> Total income</h2>
+            <p id="monthIncome" class="summary-value"></p>
+            <p id="monthIncomeCount" class="small muted"></p>
+          </article>
+          <article class="card">
+            <h2 class="summary-label"><span class="sign sign-expense">&minus;</span> Total expenses</h2>
+            <p id="monthExpenses" class="summary-value"></p>
+            <p id="monthExpenseCount" class="small muted"></p>
+          </article>
+        </div>
+
+        <div class="wide-narrow-grid">
+          <article class="card">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">Plan ahead</p>
+                <h2>Monthly budget</h2>
+              </div>
+              <span id="budgetBadge" class="badge" role="status"></span>
+            </div>
+
+            <div class="split-row">
+              <p><strong id="budgetSpent" class="budget-spent"></strong> <span class="muted">spent this month</span></p>
+              <p id="budgetRemaining"></p>
+            </div>
+            <div class="progress budget-progress">
+              <div id="budgetBar" class="progress-fill"></div>
+            </div>
+            <div class="split-row small muted">
+              <span id="budgetPercent"></span>
+              <span id="budgetLimit"></span>
+            </div>
+
+            <form id="budgetForm" class="budget-form" novalidate>
+              <label for="budgetInput">Monthly spending limit ($)</label>
+              <div class="budget-controls">
+                <input type="number" id="budgetInput" min="0.01" step="0.01" placeholder="e.g. 800.00"
+                       aria-describedby="budgetError">
+                <button type="submit" class="btn btn-soft">Save limit</button>
+                <button type="button" id="removeBudgetBtn" class="btn-link">Remove</button>
+              </div>
+              <p id="budgetError" class="error-text" role="alert"></p>
+            </form>
+          </article>
+
+          <article class="card">
+            <p class="eyebrow">Where it goes</p>
+            <h2>Spending breakdown</h2>
+            <div id="breakdownList" class="breakdown-list"></div>
+            <p class="small muted">Share of total expenses for the selected month.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ========== REPORTS BÖLÜMÜ (js/reports.js, css/reports.css) ========== -->
+      <section id="reportsPage" class="page" hidden>
+        <div class="summary-grid">
+          <article class="card card-main">
+            <h2 class="summary-label">Annual net balance</h2>
+            <p id="yearBalance" class="summary-value"></p>
+            <p class="small">Annual income minus annual expenses</p>
+          </article>
+          <article class="card">
+            <h2 class="summary-label">Total annual income</h2>
+            <p id="yearIncome" class="summary-value"></p>
+            <p class="small muted">All income for the selected year</p>
+          </article>
+          <article class="card">
+            <h2 class="summary-label">Total annual expenses</h2>
+            <p id="yearExpenses" class="summary-value"></p>
+            <p class="small muted">All expenses for the selected year</p>
+          </article>
+        </div>
+
+        <div class="half-grid">
+          <article class="card">
+            <h2>Average monthly expenses</h2>
+            <p id="averageExpenses" class="report-value"></p>
+            <p class="small muted">Annual expenses divided by all 12 months.</p>
+          </article>
+          <article class="card">
+            <h2>Highest spending month</h2>
+            <p id="highestMonth" class="report-value"></p>
+            <p id="highestMonthNote" class="small muted"></p>
+          </article>
+        </div>
+
+        <div class="wide-narrow-grid">
+          <article class="card">
+            <p class="eyebrow">Month by month</p>
+            <h2>Monthly income &amp; expenses</h2>
+            <div class="chart-legend">
+              <span><i class="swatch swatch-income"></i>Income</span>
+              <span><i class="swatch swatch-expense"></i>Expenses</span>
+            </div>
+            <p id="chartScale" class="small muted"></p>
+            <div id="barChart" class="bar-chart"></div>
+            <p class="small muted">Hover over a month, or reach it with Tab, to see its income, expenses and net balance.</p>
+          </article>
+
+          <article class="card">
+            <p class="eyebrow">The bigger picture</p>
+            <h2>Annual expense distribution</h2>
+            <div id="distribution" class="distribution"></div>
+            <p class="small muted">Share of annual expenses by category.</p>
+          </article>
+        </div>
+
+        <article class="card">
+          <p class="eyebrow">The exact numbers</p>
+          <h2>Monthly comparison</h2>
+          <div class="table-wrap">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th scope="col">Month</th>
+                  <th scope="col">Income</th>
+                  <th scope="col">Expenses</th>
+                  <th scope="col">Net balance</th>
+                </tr>
+              </thead>
+              <tbody id="reportTableBody"></tbody>
+              <tfoot id="reportTableFoot"></tfoot>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- ========== TRANSACTION HISTORY BÖLÜMÜ (js/history.js, css/history.css) ========== -->
+      <section id="historyPage" class="page" hidden>
+        <main class="contentCard">
+          <div class="cardHeader">
+            <div>
+              <p class="eyebrow">THE EVERYDAY DETAILS</p>
+              <h1>Your transactions</h1>
+            </div>
+            <span id="shownCount" class="shownCount"></span>
+          </div>
+
+          <!-- ARAMA VE FİLTRELER -->
+          <div class="filters">
+            <input type="search" id="searchInput" class="searchInput" placeholder="Search by description..." aria-label="Search by description">
+
+            <div class="filterGrid">
+              <div class="filterField">
+                <label for="typeFilter">Type</label>
+                <select id="typeFilter">
+                  <option value="all">All types</option>
+                  <option value="income">Income</option>
+                  <option value="expense">Expense</option>
+                </select>
+              </div>
+
+              <div class="filterField">
+                <label for="categoryFilter">Category</label>
+                <select id="categoryFilter">
+                  <option value="all">All categories</option>
+                </select>
+              </div>
+
+              <div class="filterField">
+                <label for="sortSelect">Sort by</label>
+                <select id="sortSelect">
+                  <option value="newest">Newest first</option>
+                  <option value="oldest">Oldest first</option>
+                  <option value="highest">Highest amount</option>
+                  <option value="lowest">Lowest amount</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- TABLO -->
+          <div class="tableScroll">
+            <div class="tableHead">
+              <span>Description / category</span>
+              <span>Date</span>
+              <span>Amount</span>
+              <span class="actionsHeader">Actions</span>
+            </div>
+            <div id="transactionList" class="transactionList"></div>
+          </div>
+
+          <p class="footerNote">History follows your selected month. Search and filters only change this list.</p>
+        </main>
+      </section>
+
+      <!-- ========== IMPORT & EXPORT BÖLÜMÜ (js/import-export.js, css/import-export.css) ========== -->
+      <section id="dataPage" class="page" hidden>
+        <main class="contentCard">
+          <section class="importExportGrid">
+            <!-- SOL SÜTUN: EXPORT -->
+            <div class="column" aria-labelledby="exportTitle">
+              <p class="eyebrow">Keep a copy</p>
+              <h2 id="exportTitle">Export your data</h2>
+              <p class="description">
+                Download every transaction and monthly budget as a JSON backup,
+                across all months and years.
+              </p>
+              <button id="exportJsonButton" type="button" class="primaryButton">
+                Download JSON backup
+              </button>
+              <p class="helperNote">Exporting keeps your current data in place.</p>
+            </div>
+
+            <!-- SAĞ SÜTUN: IMPORT -->
+            <div class="column" aria-labelledby="importTitle">
+              <p class="eyebrow">Restore a backup</p>
+              <h2 id="importTitle">Import your data</h2>
+              <p class="description">
+                Choose a previously exported JSON backup. Review its contents
+                before replacing your current transactions and budgets.
+              </p>
+
+              <label for="importJsonInput" class="fileLabel">JSON backup file (up to 5 MB)</label>
+              <input
+                id="importJsonInput"
+                type="file"
+                accept=".json,application/json"
+                class="fileInput"
+              >
+
+              <!-- Onay kutusu: yalnızca geçerli bir dosya seçildiğinde gösterilir -->
+              <div id="importConfirmBox" class="confirmBox" hidden>
+                <p id="importConfirmText"></p>
+                <div class="confirmActions">
+                  <button id="confirmImportButton" type="button" class="primaryButton">
+                    Yes, replace data
+                  </button>
+                  <button id="cancelImportButton" type="button" class="secondaryButton">
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- İşlem sonucu mesajı: demo videodaki gibi kartın altında düz yeşil metin -->
+        <p id="importExportMessage" class="statusMessage" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <!-- ========== ABOUT BÖLÜMÜ (css/about.css) ========== -->
+      <section id="aboutPage" class="page" hidden>
+        <p class="eyebrow">THE PEOPLE BEHIND THE PROJECT</p>
+        <h1>Meet the team</h1>
+
+        <div class="teamGrid">
+          <article class="memberCard">
+            <svg class="avatar" viewBox="0 0 64 64" role="img" aria-label="Melike Ebrar avatar">
+              <circle cx="32" cy="32" r="32" fill="#e6ede5"></circle>
+              <circle cx="32" cy="26" r="11" fill="#f0bc9b"></circle>
+              <path d="M21 26c0-8 5-13 11-13s11 5 11 13c-3-4-7-6-11-6s-8 2-11 6Z" fill="#463635"></path>
+              <path d="M14 58c1-11 8-17 18-17s17 6 18 17Z" fill="#b86e51"></path>
+            </svg>
+            <h2>Melike Ebrar Örük</h2>
+            <p class="memberRole">Import & Export page and data preparation</p>
+            <p class="memberBio">Designed the layout of import & export page and implemented related functionings. Prepared the dataset and connected the parts.</p>
+          </article>
+
+          <article class="memberCard">
+            <svg class="avatar" viewBox="0 0 64 64" role="img" aria-label="Nadide avatar">
+              <circle cx="32" cy="32" r="32" fill="#e6ede5"></circle>
+              <circle cx="32" cy="26" r="11" fill="#f0bc9b"></circle>
+              <path d="M21 26c0-8 5-13 11-13s11 5 11 13c-3-4-7-6-11-6s-8 2-11 6Z" fill="#463635"></path>
+              <path d="M14 58c1-11 8-17 18-17s17 6 18 17Z" fill="#b86e51"></path>
+            </svg>
+            <h2>Nadide Hanlıoğlu</h2>
+            <p class="memberRole">Transaction History and About pages</p>
+            <p class="memberBio">Designed the layout of transaction history and about pages and implemented related functionings.
+            </p>
+          </article>
+
+          <article class="memberCard">
+            <svg class="avatar" viewBox="0 0 64 64" role="img" aria-label="Ramila avatar">
+              <circle cx="32" cy="32" r="32" fill="#e6ede5"></circle>
+              <circle cx="32" cy="26" r="11" fill="#f0bc9b"></circle>
+              <path d="M21 26c0-8 5-13 11-13s11 5 11 13c-3-4-7-6-11-6s-8 2-11 6Z" fill="#463635"></path>
+              <path d="M14 58c1-11 8-17 18-17s17 6 18 17Z" fill="#b86e51"></path>
+            </svg>
+            <h2>Ramila Mirza</h2>
+            <p class="memberRole">Overview & Reports</p>
+            <p class="memberBio">Designed the layout of Overview and reports pages and implemented related functionings.</p>
+          </article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========== ORTAK İŞLEM EKLEME / DÜZENLEME PENCERESİ ========== -->
+  <div id="transactionModal" class="modalOverlay" hidden>
+    <div class="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <p class="eyebrow">EVERY LITTLE BIT COUNTS</p>
+      <h2 id="modalTitle">Edit transaction</h2>
+      <button type="button" id="closeModalButton" class="closeButton" aria-label="Close">&times;</button>
+
+      <div class="typeToggle" role="group" aria-label="Transaction type">
+        <button type="button" id="expenseTypeButton" class="typeOption">- Expense</button>
+        <button type="button" id="incomeTypeButton" class="typeOption">+ Income</button>
+      </div>
+
+      <form id="transactionForm" novalidate>
+        <div class="formRow">
+          <div class="formField">
+            <label for="amountInput">Amount ($)</label>
+            <input type="number" id="amountInput" min="0.01" step="0.01" placeholder="0.00">
+          </div>
+        </div>
+
+        <div class="formRow twoColumns">
+          <div class="formField">
+            <label for="categoryInput">Category</label>
+            <select id="categoryInput"></select>
+          </div>
+          <div class="formField">
+            <label for="dateInput">Date</label>
+            <input type="date" id="dateInput">
+          </div>
+        </div>
+
+        <div class="formRow">
+          <div class="formField">
+            <label for="descriptionInput">Description</label>
+            <input type="text" id="descriptionInput" placeholder="e.g. Groceries">
+          </div>
+        </div>
+
+        <p id="formError" class="formError" hidden></p>
+
+        <button type="submit" id="saveTransactionButton" class="primaryButton saveButton">Save changes</button>
+        <button type="button" id="cancelModalButton" class="textButton">Cancel</button>
+      </form>
+
+      <p class="modalFooter">Small entries. Better money habits.</p>
+    </div>
+  </div>
+</body>
+</html>
