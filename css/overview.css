@@ -1,0 +1,115 @@
+
+.sign {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin-right: 4px;
+    border-radius: 50%;
+    font-weight: 700;
+  }
+  
+  .sign-income {
+    background: var(--green-soft);
+    color: var(--green);
+  }
+  
+  .sign-expense {
+    background: var(--red-soft);
+    color: var(--red);
+  }
+  
+  /* ---------- Monthly budget ---------- */
+  .card-heading,
+  .split-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  
+  .card-heading {
+    margin-bottom: 14px;
+  }
+  
+  .badge {
+    padding: 3px 12px;
+    background: var(--green-soft);
+    border-radius: 999px;
+    color: var(--green);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  
+  .badge.over {
+    background: var(--red-soft);
+    color: var(--red);
+  }
+  
+  .budget-spent {
+    font-size: 1.35rem;
+  }
+  
+  .over-text {
+    color: var(--red);
+    font-weight: 600;
+  }
+  
+  
+  .progress {
+    height: 6px;
+    overflow: hidden;
+    background: #e8ede9;
+    border-radius: 999px;
+  }
+  
+  .progress-fill {
+    width: 0;
+    height: 100%;
+    background: var(--green);
+    border-radius: 999px;
+    transition: width 0.3s;
+  }
+  
+  .progress-fill.over {
+    background: var(--red);
+  }
+  
+  .budget-progress {
+    height: 9px;
+    margin: 8px 0;
+  }
+  
+  .budget-form {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  
+  .budget-form label {
+    font-weight: 600;
+  }
+  
+  .budget-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 6px 0;
+  }
+  
+  .budget-controls input {
+    flex: 1 1 160px;
+    width: auto;
+  }
+  
+  /* ---------- Spending breakdown ---------- */
+  .breakdown-list {
+    display: grid;
+    gap: 14px;
+    margin: 14px 0;
+  }
+  
+  .breakdown-row .split-row {
+    margin-bottom: 4px;
+  }
