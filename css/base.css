@@ -75,7 +75,7 @@ button {
   padding: 38px 0 40px;
 }
 
-/* ---------- Metin yardımcıları ---------- */
+/* ---------- Text Helpers ---------- */
 .muted {
   color: var(--muted);
 }
